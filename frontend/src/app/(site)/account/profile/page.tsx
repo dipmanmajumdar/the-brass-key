@@ -12,7 +12,7 @@ import { StatusBadge } from "@/components/shared/status-badge";
 import { VerifyBanner } from "@/components/site/verify-banner";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { ID_TYPES } from "@/lib/constants";
+import { ID_TYPES, idFormat } from "@/lib/constants";
 import { fmtDate } from "@/lib/format";
 import type { User } from "@/lib/types";
 
@@ -77,7 +77,7 @@ export default function ProfilePage() {
             </Select>
           )}
         </Field>
-        <Field label="ID number" hint="Leave blank to keep the current one" error={errors.idNumber}>{(id) => <Input id={id} name="idNumber" placeholder="Enter to update" />}</Field>
+        <Field label="ID number" hint={`${idFormat(idType)?.hint ? idFormat(idType)!.hint + " · " : ""}leave blank to keep the current one`} error={errors.idNumber}>{(id) => <Input id={id} name="idNumber" placeholder={idFormat(idType)?.example ?? "Enter to update"} />}</Field>
         {errors._ && <p className="rounded-xl bg-destructive/5 px-3 py-2 text-sm text-destructive sm:col-span-2">{errors._}</p>}
         <Button type="submit" disabled={busy} className="justify-self-start">{busy && <Spinner />} Save details</Button>
       </form>

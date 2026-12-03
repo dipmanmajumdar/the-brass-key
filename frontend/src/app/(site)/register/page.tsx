@@ -12,7 +12,7 @@ import { Spinner } from "@/components/shared/states";
 import { AuthShell } from "@/components/site/auth-shell";
 import { ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { ID_TYPES } from "@/lib/constants";
+import { ID_TYPES, idFormat } from "@/lib/constants";
 
 
 function RegisterInner() {
@@ -38,7 +38,7 @@ function RegisterInner() {
       router.push(next && next.startsWith("/") ? next : "/account");
     } catch (err) {
       const e2 = err as ApiError;
-      setErrors({ ...(e2.details?.fields ?? {}), _: e2.message });
+      setErrors(e2.details?.fields ? { ...e2.details.fields } : { _: e2.message });
     } finally {
       setBusy(false);
     }
@@ -63,7 +63,7 @@ function RegisterInner() {
             </Select>
           )}
         </Field>
-        <Field label="ID number" hint="Speeds up check-in" error={errors.idNumber}>{(id) => <Input id={id} name="idNumber" disabled={!idType} />}</Field>
+        <Field label="ID number" hint={idFormat(idType) ? `${idFormat(idType)!.hint} · speeds up check-in` : "Speeds up check-in"} error={errors.idNumber}>{(id) => <Input id={id} name="idNumber" disabled={!idType} placeholder={idFormat(idType)?.example} />}</Field>
         {errors._ && <p className="rounded-xl bg-destructive/5 px-3 py-2 text-sm text-destructive sm:col-span-2" role="alert">{errors._}</p>}
         <Button type="submit" size="xl" disabled={busy} className="h-12 sm:col-span-2">{busy && <Spinner />} Create account</Button>
         <p className="text-center text-sm text-muted-foreground sm:col-span-2">Already have an account? <Link href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-medium text-brass-deep hover:underline">Sign in</Link></p>

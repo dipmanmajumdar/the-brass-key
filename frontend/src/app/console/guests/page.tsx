@@ -20,7 +20,7 @@ import { DataTable } from "@/components/console/data-table";
 import { SearchInput } from "@/components/console/toolbar";
 import { api, fetcher } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { ID_TYPES } from "@/lib/constants";
+import { ID_TYPES, idFormat } from "@/lib/constants";
 import { fmtDate, inr } from "@/lib/format";
 import type { Paginated, User } from "@/lib/types";
 
@@ -127,7 +127,7 @@ function CreateGuest({ open, onClose, onSaved }: { open: boolean; onClose: () =>
             <Field label="City">{(i) => <Input id={i} name="city" />}</Field>
             <Field label="Country">{(i) => <Input id={i} name="country" defaultValue="India" />}</Field>
             <Field label="ID type">{() => (<Select value={idType} onValueChange={setIdType}><SelectTrigger className="w-full"><SelectValue placeholder="Optional" /></SelectTrigger><SelectContent>{ID_TYPES.map((t) => <SelectItem key={t.v} value={t.v}>{t.l}</SelectItem>)}</SelectContent></Select>)}</Field>
-            <Field label="ID number">{(i) => <Input id={i} name="idNumber" disabled={!idType} />}</Field>
+            <Field label="ID number">{(i) => <Input id={i} name="idNumber" disabled={!idType} placeholder={idFormat(idType)?.example} />}</Field>
           </div>
           <DialogFooter><Button type="submit">Create guest</Button></DialogFooter>
         </form>

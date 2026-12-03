@@ -14,7 +14,7 @@ import { PaymentForm, type PaymentInput } from "@/components/shared/payment-form
 import { Spinner } from "@/components/shared/states";
 import { cleanPayment } from "@/components/site/reservation-actions";
 import { api, ApiError, fetcher } from "@/lib/api";
-import { ID_TYPES } from "@/lib/constants";
+import { ID_TYPES, idFormat } from "@/lib/constants";
 import { addDays, hotelToday, inr, label } from "@/lib/format";
 import type { Quote, Reservation, Room, RoomType, User } from "@/lib/types";
 
@@ -90,7 +90,7 @@ function CheckInForm({ reservation, onClose, onDone }: { reservation: Reservatio
                 {!useFile && (
                   <div className="grid grid-cols-[9rem_1fr] gap-2">
                     <Select value={idType} onValueChange={setIdType}><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent>{ID_TYPES.map((t) => <SelectItem key={t.v} value={t.v}>{t.l}</SelectItem>)}</SelectContent></Select>
-                    <Input placeholder="Document number" value={idNumber} onChange={(e) => setIdNumber(e.target.value)} required minLength={4} />
+                    <Input placeholder={idFormat(idType)?.example ?? "Document number"} value={idNumber} onChange={(e) => setIdNumber(e.target.value)} required minLength={4} />
                   </div>
                 )}
               </div>
@@ -213,7 +213,7 @@ export function WalkInDialog({ open, onClose, onDone }: { open: boolean; onClose
             <Field label="ID type">{() => (
               <Select value={idType} onValueChange={setIdType}><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent>{ID_TYPES.map((t) => <SelectItem key={t.v} value={t.v}>{t.l}</SelectItem>)}</SelectContent></Select>
             )}</Field>
-            <Field label="ID number">{(id) => <Input id={id} value={idNumber} onChange={(e) => setIdNumber(e.target.value)} required minLength={4} />}</Field>
+            <Field label="ID number">{(id) => <Input id={id} value={idNumber} onChange={(e) => setIdNumber(e.target.value)} required minLength={4} placeholder={idFormat(idType)?.example} />}</Field>
             {quote && (
               <div className="grid gap-3 rounded-xl border border-brass/40 bg-brass-soft/30 p-3 sm:col-span-2">
                 <p className="text-sm">Stay total {inr(quote.grandTotal, true)} · deposit due now <span className="font-semibold">{inr(quote.depositRequired, true)}</span></p>

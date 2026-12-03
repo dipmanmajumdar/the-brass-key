@@ -40,14 +40,15 @@ function checkIdentity(idType?: string | null, idNumber?: string | null) {
   if (!idType && !idNumber) return;
   if (!idType || !idNumber) throw badRequest("Provide both the identity document type and number");
   const n = idNumber.replace(/\s+/g, "").toUpperCase();
-  const patterns: Record<string, RegExp> = {
-    AADHAAR: /^\d{12}$/,
-    PASSPORT: /^[A-Z][0-9]{7}$/,
-    PAN: /^[A-Z]{5}[0-9]{4}[A-Z]$/,
-    DRIVING_LICENCE: /^[A-Z0-9-]{8,20}$/,
-    VOTER_ID: /^[A-Z]{3}[0-9]{7}$/,
+  const rules: Record<string, [RegExp, string]> = {
+    AADHAAR: [/^\d{12}$/, "An Aadhaar number has 12 digits, e.g. 1234 5678 9012"],
+    PASSPORT: [/^[A-Z0-9]{6,9}$/, "A passport number has 6–9 letters or digits, e.g. K1234567"],
+    PAN: [/^[A-Z]{5}[0-9]{4}[A-Z]$/, "A PAN has 5 letters, 4 digits and a letter, e.g. ABCDE1234F"],
+    DRIVING_LICENCE: [/^[A-Z0-9-]{8,20}$/, "A driving licence number has 8–20 letters or digits, e.g. WB0120190012345"],
+    VOTER_ID: [/^[A-Z]{3}[0-9]{7}$/, "A voter ID has 3 letters and 7 digits, e.g. ABC1234567"],
   };
-  if (!patterns[idType].test(n)) throw badRequest(`The ${idType.replace(/_/g, " ").toLowerCase()} number format is invalid`);
+  const [pattern, message] = rules[idType];
+  if (!pattern.test(n)) throw badRequest(message, { fields: { idNumber: message } });
 }
 
 /** Public shape of a user (never includes secrets). */
