@@ -46,7 +46,7 @@ export default function NotificationsAdminPage() {
     <Gate perms={["notifications.send"]}>
       <PageHeader eyebrow="Communication" title="Notifications" description="Every system event creates an in-app notification. Email and SMS copies follow each user's preferences and are recorded as simulated, since no messaging provider is connected." />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_22rem]">
-        <div>
+        <div className="min-w-0">
           <div className="mb-3 flex flex-wrap items-center gap-3">
             <FilterChips value={channel} onChange={(v) => { setChannel(v); setPage(1); }} options={[{ value: "", label: "All channels" }, { value: "IN_APP", label: "In-app" }, { value: "EMAIL", label: "Email" }, { value: "SMS", label: "SMS" }]} />
             <span className="text-xs text-muted-foreground">{data?.stats.map((s) => `${label(s.channel)} ${label(s.status).toLowerCase()}: ${s.n}`).join(" · ")}</span>
@@ -54,7 +54,7 @@ export default function NotificationsAdminPage() {
           <DataTable rows={data?.items} rowKey={(n) => n.id} columns={[
             { key: "w", header: "When", cell: (n) => <span className="text-xs whitespace-nowrap">{fmtDateTime(n.createdAt)}</span> },
             { key: "r", header: "Recipient", cell: (n) => <div><p>{n.recipientName}</p><p className="text-xs text-muted-foreground">{label(n.recipientRole)}</p></div> },
-            { key: "m", header: "Message", cell: (n) => <div><p className="font-medium">{n.title}</p><p className="max-w-md truncate text-xs text-muted-foreground">{n.message}</p></div> },
+            { key: "m", header: "Message", cell: (n) => <div><p className="font-medium">{n.title}</p><p className="max-w-xs truncate text-xs text-muted-foreground">{n.message}</p></div> },
             { key: "e", header: "Event", cell: (n) => <span className="text-xs">{label(n.eventType)}</span>, hideOnMobile: true },
             { key: "c", header: "Channel", cell: (n) => <span className="text-xs">{label(n.channel)}</span> },
             { key: "s", header: "Delivery", cell: (n) => <StatusBadge status={n.deliveryStatus} /> },
