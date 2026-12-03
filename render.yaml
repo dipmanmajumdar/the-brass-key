@@ -1,0 +1,26 @@
+# Render Blueprint — The Brass Key API (Express + TypeScript) in Singapore, next to the Neon database.
+services:
+  - type: web
+    name: brass-key-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    # Applies pending migrations, seeds demo data only if the database is empty, then starts the API.
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
